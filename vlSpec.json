@@ -1,0 +1,67 @@
+{
+    "data": {"url": "data/pad_video_views.tsv"},
+    "width": 1300,
+    "height": 700,
+    "params": [
+        {
+            "name": "searchArtist",
+            "value": "",
+            "bind": {
+                "input": "text",
+                "name": "Search an Artist: ",
+                "element": "#input-container"
+            }
+        }
+    ],
+    "mark": {"type": "bar", "clip": true},
+    "encoding": {
+        "x": {
+            "field": "song", 
+            "type": "nominal", 
+            "sort": null, 
+            "title": "Videos (Arranged Chronologically)",
+            "axis": {"labelFontSize": 0}
+        },
+        "y": {
+            "field": "views", 
+            "type": "quantitative", 
+            "scale": {"domain": [0, 100]}, 
+            "title": "Views (Thousands)"
+        },
+        "color": {
+            "condition": {
+                "test": "searchArtist != '' ? datum.matchArtist === searchArtist : true",
+                "field": "artist",
+                "legend": null
+            },
+            "value": "#DDDDDD",
+            "legend": null
+        },
+        "size": {
+            "condition": {
+                "test": "searchArtist != '' ? datum.matchArtist === searchArtist : true",
+                "value": 20
+            },
+            "value": 3
+        },
+        "tooltip": [
+            {"field": "song", "type": "nominal", "title": "Song"},
+            {"field": "viewsFormatted", "type": "nominal", "title": "Views"},
+            {"field": "genre", "type": "nominal", "title": "Genre"}
+        ]
+    },
+    "transform": [
+        {
+            "calculate": "datum.artist + ' - ' + datum.songname",
+            "as": "song"
+        },
+        {
+            "calculate": "toString(datum.views) + 'K'",
+            "as": "viewsFormatted"
+        },
+        {
+            "calculate": "slice(datum.artist, 0, length(searchArtist))", 
+            "as": "matchArtist"
+        }
+    ]
+}

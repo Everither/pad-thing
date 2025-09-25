@@ -1,0 +1,33 @@
+{
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "width": 500,
+    "height": 500,
+    "data": {"values": [{"x": ""}]},
+    "params": [
+        {
+            "name": "textInput",
+            "value": "",
+            "bind": {
+                "input": "text"
+            }
+        }
+    ],
+    "mark": "text",
+    "encoding": {
+        "text": {"field": "truncatedText"},
+        "x": {"value": 100},
+        "y": {"value": 100},
+        "color": {"value": "black"}
+    },
+    "transform": [
+        {
+            "calculate": "datum.x + textInput", "as": "someText"
+        },
+        {
+            "calculate": "length(datum.someText)", "as": "textLength"
+        },
+        {
+            "calculate": "slice(datum.someText, 0, datum.textLength-2) == 'he'", "as": "truncatedText"
+        }
+    ]
+}
